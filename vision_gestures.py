@@ -7,7 +7,7 @@ import time
 class GestureController:
     """
     Controla gain con la posición X de la muñeca (landmark 0).
-    Izquierda = bajo gain, derecha = alto gain.
+    Izquierda = 0 dB, derecha = 12 dB.
     """
     def __init__(self, on_gain, cam_index=0):
         self.on_gain = on_gain
@@ -16,7 +16,7 @@ class GestureController:
         self._running = False
         self._thread = None
 
-        self._ema = 1.0
+        self._ema = 0.0
         self._alpha = 0.2  # suavizado
 
         self._mp_hands = mp.solutions.hands
@@ -47,11 +47,11 @@ class GestureController:
                 lm = res.multi_hand_landmarks[0].landmark
                 wrist_x = float(lm[0].x)  # 0..1
 
-                target_gain = np.interp(wrist_x, [0.0, 1.0], [0.0, 2.2])
+                target_gain = np.interp(wrist_x, [0.0, 1.0], [0.0, 12.0])
                 self._ema = (1 - self._alpha) * self._ema + self._alpha * target_gain
                 self.on_gain(float(self._ema))
 
-                cv2.putText(frame, f"GAIN: {self._ema:.2f}", (20, 40),
+                cv2.putText(frame, f"GAIN: {self._ema:.1f} dB", (20, 40),
                             cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
 
             cv2.imshow("GestureMix - Hand Control", frame)
