@@ -10,7 +10,7 @@ Proyecto pensado como showcase de habilidades en **desarrollo de software** e **
 
 ## ¿Qué hace?
 - Captura audio en tiempo real (mic/line in) y lo reproduce con baja latencia.
-- Controla el **GAIN** con la posición de tu mano (MediaPipe).
+- Controla el **GAIN** con la posición de tu mano (MediaPipe) en rango 0 dB → 12 dB.
 - Muestra telemetría en un dashboard web:
   - Gain actual
   - RMS
@@ -51,3 +51,16 @@ Proyecto pensado como showcase de habilidades en **desarrollo de software** e **
 py -3.10 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip setuptools wheel
+```
+
+## Audio pre-cargado (opcional)
+Si quieres escuchar una pista cargada desde un WAV mientras controlas el gain con la mano:
+
+1. Usa un archivo WAV PCM (8/16/32-bit) con el mismo samplerate del motor (48000 Hz).
+2. Define la ruta en la variable de entorno `GESTUREMIX_AUDIO`.
+
+Ejemplo (PowerShell):
+```powershell
+$env:GESTUREMIX_AUDIO="C:\ruta\tu_pista.wav"
+python main.py
+```
